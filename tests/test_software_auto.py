@@ -114,6 +114,17 @@ class SoftwareAutoGroupTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(heater.commands, [OFF])
         self.assertEqual(cooler.commands, [OFF])
 
+    async def test_unit_turns_off_inside_temperature_range(self):
+        group = SoftwareAutoModeGroup()
+        heater = FakeClimate("heater", 21.0, HEAT)
+        group.add(heater)
+        group.current_mode = HEAT
+
+        await group.async_update()
+
+        self.assertEqual(heater.commands, [OFF])
+        self.assertEqual(heater._software_auto_active_mode, OFF)
+
     async def test_failed_turn_off_prevents_opposite_mode_activation(self):
         group = SoftwareAutoModeGroup()
         heater = FakeClimate("heater", 19.0, HEAT)
