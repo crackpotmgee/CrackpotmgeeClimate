@@ -625,7 +625,11 @@ class SmartIRClimate(ClimateEntity, RestoreEntity):
             return
 
         if was_software_auto:
-            await self._async_apply_software_mode(OFF, raise_on_error=True)
+            await self._async_apply_software_mode(
+                OFF,
+                force=hvac_mode == HVACMode.OFF,
+                raise_on_error=True,
+            )
 
         self._hvac_mode = hvac_mode
         
@@ -760,7 +764,7 @@ class SmartIRClimate(ClimateEntity, RestoreEntity):
         selected_mode = (
             demand[0]
             if demand is not None
-            else self._software_auto_active_mode
+            else OFF
         )
         if selected_mode not in (HEAT, COOL):
             selected_mode = OFF

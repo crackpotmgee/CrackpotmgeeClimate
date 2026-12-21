@@ -95,11 +95,7 @@ class SoftwareAutoModeGroup:
                 if (
                     selected_mode is not None
                     and (
-                        (demand is not None and demand[0] == selected_mode)
-                        or (
-                            demand is None
-                            and entity._software_auto_active_mode == selected_mode
-                        )
+                        demand is not None and demand[0] == selected_mode
                     )
                     and has_valid_temperature(entity._current_temperature)
                 ):
